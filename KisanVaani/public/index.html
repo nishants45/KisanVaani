@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c2d">
+  <title>KisanVaani — Your farm, your voice</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">🌾</span><span><b>KisanVaani</b><small>YOUR FARM COMPANION</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-view="home">◫ <span>Overview</span></button>
+      <button class="nav" data-view="diary">▤ <span>Farm diary</span></button>
+      <button class="nav" data-view="ledger">₹ <span>Hisab-kitab</span></button>
+      <button class="nav" data-view="reminders">◷ <span>Reminders</span></button>
+      <div class="sidebar-note"><span>✦ Voice-first farming</span><p>Speak naturally. Keep your farm records in one place.</p></div>
+      <div class="profile-mini"><div class="avatar">R</div><div><b id="farmerNameSide">Ramesh Kumar</b><small>Demo farmer</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="dateLabel">YOUR FARM AT A GLANCE</div><h1 id="pageTitle">Namaste, Ramesh <span>👋</span></h1></div>
+        <div class="top-actions"><label class="language-label" for="languageSelect">VOICE LANGUAGE</label><select id="languageSelect" aria-label="Voice language"><option value="hi-IN">हिन्दी</option><option value="en-IN">English (India)</option><option value="pa-IN">ਪੰਜਾਬੀ</option><option value="bn-IN">বাংলা</option><option value="mr-IN">मराठी</option><option value="gu-IN">ગુજરાતી</option><option value="ta-IN">தமிழ்</option><option value="te-IN">తెలుగు</option><option value="kn-IN">ಕನ್ನಡ</option><option value="ml-IN">മലയാളം</option></select></div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-copy"><span class="pill light">YOUR FARM. YOUR VOICE. YOUR RECORDS.</span><h2>Tell us about your<br><em>farm today.</em></h2><p>Speak in your language. KisanVaani will help organize your farm activities, expenses and reminders.</p><button class="primary-btn" id="heroMic">🎙 Start speaking <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="field-lines"></div><div class="farmer-emoji">👨🏽‍🌾</div><div class="voice-orb">🎙</div></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">FARM SNAPSHOT</span><h2>Your numbers</h2></div><span class="muted tiny">Demo data · updates as you add records</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon green">🌱</div><span>Farm activities</span><strong id="statActivities">0</strong><small>Recorded in your diary</small></article>
+          <article class="stat-card"><div class="stat-icon orange">↗</div><span>Total expenses</span><strong id="statExpenses">₹0</strong><small>From recorded transactions</small></article>
+          <article class="stat-card"><div class="stat-icon blue">₹</div><span>Recorded income</span><strong id="statIncome">₹0</strong><small>From crop sales and other income</small></article>
+          <article class="stat-card"><div class="stat-icon purple">◷</div><span>Pending reminders</span><strong id="statReminders">0</strong><small>Tasks to keep in mind</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel voice-panel">
+            <div class="panel-head"><div><span class="eyebrow">TALK TO KISANVAANI</span><h3>What happened on your farm?</h3></div><span class="live-dot">READY</span></div>
+            <div class="voice-prompt" id="voicePrompt">Try saying: “Aaj gehun ke khet mein sinchai ki.”</div>
+            <div class="voice-controls"><button class="mic-button" id="micButton" aria-label="Start voice recognition">🎙</button><div><b id="voiceStatus">Tap the mic and speak</b><small id="voiceHint">You can also type below</small></div></div>
+            <div class="transcript" id="transcript" aria-live="polite">Your recognized words will appear here…</div>
+            <div class="manual-entry"><input id="commandInput" placeholder="Or type what happened on your farm…" aria-label="Farm command"><button class="send-btn" id="sendCommand">Send ↗</button></div>
+            <p class="privacy-note">Microphone access is handled by your browser. Recognition support varies by device and language.</p>
+          </section>
+          <section class="panel quick-panel"><div class="panel-head"><div><span class="eyebrow">QUICK ACTIONS</span><h3>Manage your farm</h3></div></div>
+            <button class="quick-action" data-open="diary"><span class="quick-icon green">▤</span><span><b>Add farm activity</b><small>Log sowing, irrigation, harvest…</small></span><span>→</span></button>
+            <button class="quick-action" data-open="ledger"><span class="quick-icon orange">₹</span><span><b>Record money</b><small>Track income and expenses</small></span><span>→</span></button>
+            <button class="quick-action" data-open="reminders"><span class="quick-icon blue">◷</span><span><b>Set a reminder</b><small>Plan your next farm task</small></span><span>→</span></button>
+            <div class="tip-box"><b>🌿 Kisan tip</b><p>Keep a record of every farm activity. It can help you compare input costs and crop outcomes over time.</p></div>
+          </section>
+        </div>
+        <section class="panel recent-panel"><div class="panel-head"><div><span class="eyebrow">YOUR FARM STORY</span><h3>Recent activities</h3></div><button class="text-btn" data-open="diary">View farm diary →</button></div><div id="recentActivities" class="activity-list"></div></section>
+      </section>
+
+      <section class="view" id="view-diary">
+        <div class="page-intro"><div><span class="eyebrow">FIELD NOTES</span><h2>Farm diary</h2><p>Keep a simple record of what you do, crop by crop.</p></div><button class="primary-btn" id="addActivityBtn">＋ Add activity</button></div>
+        <div class="panel form-panel" id="activityFormPanel"><div class="panel-head"><h3>Record a farm activity</h3><span class="muted tiny">All fields marked * are required</span></div><form id="activityForm" class="form-grid"><label>Activity type *<select id="activityType"><option>Irrigation</option><option>Sowing</option><option>Fertilizer</option><option>Weeding</option><option>Spraying</option><option>Harvesting</option><option>Other</option></select></label><label>Crop *<select id="activityCrop"><option>Wheat</option><option>Rice</option><option>Mustard</option><option>Sugarcane</option><option>Vegetables</option><option>Pulses</option><option>Maize</option><option>Other</option></select></label><label>Field name<input id="activityField" value="Main field"></label><label>Quantity<input id="activityQuantity" placeholder="e.g. 2 bags, 1 acre"></label><label>Cost (₹)<input id="activityCost" type="number" min="0" placeholder="0"></label><label class="wide">What did you do? *<input id="activityNote" required placeholder="Describe the activity"></label><div class="form-actions wide"><button class="primary-btn" type="submit">Save to farm diary</button></div></form></div>
+        <div class="panel"><div class="panel-head"><h3>Activity history</h3><select id="cropFilter"><option value="All">All crops</option><option>Wheat</option><option>Rice</option><option>Mustard</option><option>Sugarcane</option><option>Vegetables</option><option>Pulses</option><option>Maize</option></select></div><div id="allActivities" class="activity-list"></div></div>
+      </section>
+
+      <section class="view" id="view-ledger">
+        <div class="page-intro"><div><span class="eyebrow">MONEY MATTERS</span><h2>Kheti hisab-kitab</h2><p>Track what you spend and what you earn from farming.</p></div></div>
+        <div class="stats-grid ledger-stats"><article class="stat-card"><span>Total income</span><strong id="ledgerIncome">₹0</strong></article><article class="stat-card"><span>Total expenses</span><strong id="ledgerExpenses">₹0</strong></article><article class="stat-card"><span>Net balance</span><strong id="ledgerBalance">₹0</strong></article></div>
+        <div class="panel form-panel"><div class="panel-head"><h3>Add a transaction</h3></div><form id="transactionForm" class="form-grid"><label>Type<select id="transactionKind"><option>Expense</option><option>Income</option></select></label><label>Category<select id="transactionCategory"><option>Seeds</option><option>Fertilizer</option><option>Labour</option><option>Fuel</option><option>Machinery</option><option>Crop sale</option><option>Other</option></select></label><label>Amount (₹) *<input id="transactionAmount" type="number" min="1" required placeholder="e.g. 500"></label><label>Crop<select id="transactionCrop"><option>All crops</option><option>Wheat</option><option>Rice</option><option>Mustard</option><option>Sugarcane</option><option>Vegetables</option><option>Pulses</option><option>Maize</option></select></label><label class="wide">Note<input id="transactionNote" placeholder="What was this payment for?"></label><div class="form-actions wide"><button class="primary-btn" type="submit">Save transaction</button></div></form></div>
+        <div class="panel"><div class="panel-head"><h3>Transaction history</h3></div><div id="transactionsList" class="activity-list"></div></div>
+      </section>
+
+      <section class="view" id="view-reminders">
+        <div class="page-intro"><div><span class="eyebrow">PLAN AHEAD</span><h2>Farm reminders</h2><p>Keep upcoming farm tasks from slipping your mind.</p></div></div>
+        <div class="panel form-panel"><div class="panel-head"><h3>Create a reminder</h3></div><form id="reminderForm" class="form-grid"><label class="wide">Task name *<input id="reminderTitle" required placeholder="e.g. Check moisture in wheat field"></label><label>Crop<select id="reminderCrop"><option>All crops</option><option>Wheat</option><option>Rice</option><option>Mustard</option><option>Sugarcane</option><option>Vegetables</option><option>Pulses</option><option>Maize</option></select></label><label>Due date *<input id="reminderDue" type="date" required></label><div class="form-actions wide"><button class="primary-btn" type="submit">＋ Save reminder</button></div></form></div>
+        <div class="panel"><div class="panel-head"><h3>Your task list</h3></div><div id="remindersList" class="activity-list"></div></div>
+      </section>
+
+      <footer>🌱 KisanVaani is a hackathon prototype. Agricultural guidance must be verified with qualified local experts.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirmDialog"><div class="dialog-content"><span class="eyebrow">PLEASE CONFIRM</span><h3 id="confirmTitle">Save this record?</h3><p id="confirmText"></p><div class="dialog-actions"><button class="secondary-btn" id="cancelConfirm">Cancel</button><button class="primary-btn" id="acceptConfirm">Confirm & save</button></div></div></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

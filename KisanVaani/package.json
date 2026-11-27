@@ -1,0 +1,13 @@
+{
+  "name": "kisanvaani",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Voice-first multilingual farm companion with optional Gemini AI intent understanding",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
